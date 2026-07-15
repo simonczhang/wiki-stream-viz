@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Stream Viz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <header class="top-bar">
+        <div class="top-bar__left">
+            <div class="logo">
+                <span class="logo__icon">W</span>
+                <div class="logo__text">
+                    <h1>WIKI STREAM</h1>
+                    <span class="logo__sub">REAL-TIME EDIT OBSERVATORY</span>
+                </div>
+            </div>
+        </div>
+        <div class="top-bar__center">
+            <div class="stat-pill">
+                <span class="stat-pill__label">PIPELINE</span>
+                <span class="stat-pill__value" id="pipeline-label">SSE &rarr; Kafka &rarr; Flink &rarr; WS</span>
+            </div>
+        </div>
+        <div class="top-bar__right">
+            <div class="stat-pill">
+                <span class="stat-pill__label">WINDOW</span>
+                <span class="stat-pill__value">5 min / 10s slide</span>
+            </div>
+            <div class="connection-status" id="status">
+                <span class="connection-dot"></span>
+                <span class="connection-text">CONNECTING</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="panel panel--bubbles">
+            <div class="panel__header">
+                <h2>Edit Activity Map</h2>
+                <span class="panel__badge" id="article-count">0 articles</span>
+            </div>
+            <div id="bubble-chart"></div>
+            <div class="legend" id="color-legend">
+                <span class="legend__title">EDIT INTENSITY</span>
+                <div class="legend__bar"></div>
+                <div class="legend__labels">
+                    <span id="legend-min">1</span>
+                    <span id="legend-max">—</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel panel--sidebar">
+            <div class="panel__header">
+                <h2>Top Articles</h2>
+            </div>
+            <div id="bar-chart"></div>
+
+            <div class="panel__header" style="margin-top: 20px;">
+                <h2>Live Feed</h2>
+            </div>
+            <div class="feed" id="live-feed"></div>
+        </section>
+    </main>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
