@@ -1,6 +1,6 @@
 # Wiki Stream Viz
 
-A **real-time streaming data pipeline** that ingests live Wikipedia edit events, processes them through a distributed stream processing engine, and renders an interactive visualization in the browser — all running locally via Docker.
+A **real-time streaming data pipeline** that ingests live Wikipedia edit events, processes them through a distributed stream processing engine, and renders an interactive visualization in the browser, all running locally via Docker.
 
 ![Pipeline](https://img.shields.io/badge/Pipeline-Kafka%20→%20Flink%20→%20WebSocket-blue)
 ![Status](https://img.shields.io/badge/Status-Live%20Streaming-brightgreen)
