@@ -7,6 +7,10 @@ A **real-time streaming data pipeline** that ingests live Wikipedia edit events,
 
 ---
 
+![Dashboard Screenshot](docs/dashboard.png)
+
+---
+
 ## Technical Architecture
 
 ```
